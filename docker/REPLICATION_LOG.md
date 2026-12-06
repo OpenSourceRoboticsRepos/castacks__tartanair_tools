@@ -78,7 +78,8 @@ The four notebook figures (left/right RGB, depth, segmentation, flow with and wi
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2020/repos/castacks__tartanair_tools
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/castacks__tartanair_tools.git
+cd castacks__tartanair_tools
 docker build --progress=plain -t osrr/castacks__tartanair_tools:demo .
 docker run --rm --name osrr_tartanair \
   -v /data/ecervera/replication_scratch/castacks__tartanair_tools/data:/data/tartanair \
