@@ -4,23 +4,23 @@ year: 2020
 repo: castacks__tartanair_tools
 url: https://github.com/castacks/tartanair_tools
 commit: 841584a
-paper: TartanAir: A Dataset to Push the Limits of Visual SLAM
+paper: "TartanAir: A Dataset to Push the Limits of Visual SLAM"
 languages: Python, Jupyter Notebook
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/fetch_trajectory.py, docker/validate_data.py, docker/azure_shim/azure/storage/blob/__init__.py, docker/rgbd_vo.py, docker/perturb.py, docker/eval_trajectories.py
 base_image: python:3.10-slim-bookworm
-gpu_required: no
-data: downloaded endofworld/Hard/P006 from the AirLab RGW mirror (346 frames; ~0.9 GB transferred, 1.8 GB on disk: left RGB/depth/seg all frames, right RGB/depth/seg + flow first 180 frames, flow masks all)
+gpu_required: "no"
+data: "downloaded endofworld/Hard/P006 from the AirLab RGW mirror (346 frames; ~0.9 GB transferred, 1.8 GB on disk: left RGB/depth/seg all frames, right RGB/depth/seg + flow first 180 frames, flow masks all)"
 demo: download one trajectory (upstream downloader + ranged zip extraction), validate all data types incl. flow vs depth+pose reprojection, execute TartanAir_Sample.ipynb headless, run the ATE/RPE/KITTI evaluator on GT, perturbed GT and a quick ORB VO
 run_command: docker build --progress=plain -t osrr/castacks__tartanair_tools:demo . && docker run --rm --name osrr_tartanair -v <cache>:/data osrr/castacks__tartanair_tools:demo
 result: partial
-result_detail: P006 data validated (14/14 checks, GT flow = depth+pose reprojection, median EPE 0.000 px); notebook executed headless (4 figures, 0 errors); evaluator: GT vs GT ATE 0, perturbed ATE 0.576 m, ORB+PnP RGB-D VO ATE 0.175 m / KITTI trans 0.87%, mono VO (scale=True) ATE 6.32 m; paper's SLAM benchmark (ORB-SLAM/DSO etc.) not reproduced
+result_detail: "P006 data validated (14/14 checks, GT flow = depth+pose reprojection, median EPE 0.000 px); notebook executed headless (4 figures, 0 errors); evaluator: GT vs GT ATE 0, perturbed ATE 0.576 m, ORB+PnP RGB-D VO ATE 0.175 m / KITTI trans 0.87%, mono VO (scale=True) ATE 6.32 m; paper's SLAM benchmark (ORB-SLAM/DSO etc.) not reproduced"
 fixes: Azure container used by the notebook is gone (DNS fails) -> local azure.storage.blob shim + nbconvert on a copy with python3 kernel and env/level/traj selection; downloader has no env filter and env zips are GBs -> filtered download_training_zipfiles.txt for the upstream script plus HTTP-range partial zip extraction of one trajectory
 image_size: 898 MB
 build_minutes: 3
 work_minutes: 35
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
